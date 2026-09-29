@@ -1,0 +1,10 @@
+# jsdrill composite uniqueness upskill
+
+This course studies one bounded CRUD correctness change in jsdrill: `user_cards` must contain at most one row for each `(user_id, problem_id)` pair. The staged schema declares `uniqueIndex("user_cards_user_problem_unique").on(table.userId, table.problemId)` in [schema.ts](../src/lib/db/schema.ts). The seed path also creates the named SQLite index in [seed.ts](../src/lib/db/seed.ts), so a database created or re-seeded through the application has the same cardinality rule. The original files remain available in [snapshots](snapshots/src/lib/db/schema.ts) and [seed snapshot](snapshots/src/lib/db/seed.ts).
+
+The executable check reads the production seed DDL, extracts the exact static SQL block, and runs six in-memory SQLite cases in [user-card-constraint.test.mjs](../tests/user-card-constraint.test.mjs). It proves duplicate pairs fail, different pairs remain valid, reapplying DDL preserves valid data, legacy duplicates reject index creation without deletion, conflicting updates fail without changing the existing pair, and the index remains discoverable. It does not execute Drizzle, better-sqlite3, Next routes, or a live application database. A unique constraint is a database invariant; it is not request idempotency and does not make a partial workflow atomic.
+
+The chapters move from schema mapping to SQL traces, migration planning, debugging, review, and independent practice. Read the before/after against the staged source, then compare claims with the captured six-test evidence. Legacy duplicate rows are preserved when index creation fails, which is a deliberate safety boundary: remediation needs a reviewed data policy. The course therefore teaches how to detect and report a conflict without silently deleting learning history.
+
+A useful implementation review asks whether schema metadata and initialization SQL name the same invariant. If only one layer changes, a fresh database and an ORM migration can disagree. The paired declarations are therefore part of the correctness story, while route behavior remains an independent review target.
+
