@@ -63,7 +63,7 @@ if (!existingCard) {
 }
 ```
 
-The **user×problem** pair is the unique key for a card. `.get()` returns a single row or `undefined`. If no card exists (first time the user attempts this problem), we create a fresh FSRS card with default values (state=New, stability=0, difficulty=0).
+The **user×problem** pair is the unique key for a card. In this snapshot the database enforces it too (`user_cards_user_problem_unique`, `src/lib/db/schema.ts:98`); in the original jsdrill only this get-or-create code did. If a duplicate insert ever happened, it would now throw a constraint error that reaches the route's `catch` (line 110) instead of silently creating a second card. `.get()` returns a single row or `undefined`. If no card exists (first time the user attempts this problem), we create a fresh FSRS card with default values (state=New, stability=0, difficulty=0).
 
 This is the **lazy initialization** pattern — we don't create cards for all 20 problems upfront, only when the user first encounters each one. This keeps the database lean and makes it trivial to add new problems.
 

@@ -128,7 +128,7 @@ export const userCards = sqliteTable("user_cards", {
   lastReview: text("last_review"),
 });
 ```
-**Why this matters:** This is the **bridge between the app and the FSRS spaced repetition algorithm**. One row exists for each user-problem pair. Key fields:
+**Why this matters:** This is the **bridge between the app and the FSRS spaced repetition algorithm**. One row exists for each user-problem pair. (Snapshot note, 2026-10-06: the code block above is the original jsdrill table. In this snapshot `src/lib/db/schema.ts:98` adds `uniqueIndex("user_cards_user_problem_unique").on(table.userId, table.problemId)` and `src/lib/db/seed.ts` creates the same index, so the database now enforces the pair. The `astraupskill/` course walks through that change.) Key fields:
 
 - **`stability`** and **`difficulty`** — These are `real` (floating-point) numbers that the FSRS algorithm calculates. Stability represents how well the user knows this problem (higher = more remembered). Difficulty represents how hard the problem has been for this user.
 - **`due`** — An ISO date string indicating when this problem should be reviewed next. The session builder checks this to find "overdue" cards.

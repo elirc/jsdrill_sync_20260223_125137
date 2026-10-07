@@ -19,4 +19,6 @@ The initial harness failure came from matching LF text against Windows CRLF byte
 
 ## Astra execution evidence
 
-The captured focused production-source suite executed 6 tests: all passed, zero failed and zero skipped. Read the [captured output](evidence/crud-b03-astra-sqlite2.log) and [exact command and limits](evidence/results.json). Earlier check records remain preserved in the workspace.
+The captured focused production-source suite executed 6 tests: all passed, zero failed and zero skipped. Read the [exact command and limits](evidence/results.json); the `crud-b03-astra-sqlite2.log` file it names was not committed to this repository, so `results.json` is the only stored record.
+
+Re-run on 2026-10-06 with Node 22.16 and no install: `node --test tests/user-card-constraint.test.mjs` printed `# tests 6`, `# pass 6`, `# fail 0` (Node prints an experimental-feature warning for `node:sqlite`).
